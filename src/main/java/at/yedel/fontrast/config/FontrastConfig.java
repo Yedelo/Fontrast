@@ -46,7 +46,7 @@ public class FontrastConfig {
 
     static {
         String tinyCaps = "ᴀʙᴄᴅᴇꜰɢʜɪᴊᴋʟᴍɴᴏᴘǫʀꜱᴛᴜᴠᴡʏᴢ";
-        String regularCaps = "ABCDEFGHIJKLMNOPQRSTUVWYZ";
+        String regularCaps = "abcdefghijklmnopqrstuvwxyz";
         for (int i = 0; i < tinyCaps.length(); i ++) {
             TINY_CAPS_REPLACEMENTS.put(tinyCaps.codePointAt(i), regularCaps.codePointAt(i));
         }
