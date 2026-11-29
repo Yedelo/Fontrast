@@ -24,6 +24,7 @@ Adds numerous ways to customize the look of text
 - Underline Control
 - Obfuscation Control
 - Strikethrough Opacity
+- Custom Obfuscation Speed
 - Use Legacy Obfuscation
 - Use Custom Obfuscation Characters
 
