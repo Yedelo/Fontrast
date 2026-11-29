@@ -13,12 +13,14 @@ import it.unimi.dsi.fastutil.ints.*;
 import net.minecraft.client.gui.font.FontSet;
 import net.minecraft.client.gui.font.glyphs.BakedGlyph;
 import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 import java.util.List;
 import java.util.Set;
@@ -46,6 +48,15 @@ public abstract class FontSetMixin {
                 (fontrast$legacyGlyphsByWidth.computeIfAbsent(Mth.ceil(glyph.info().getAdvance(false)), (w) -> new IntArrayList())).add(codepoint);
             }
         });
+    }
+
+    // implementation taken from https://github.com/Andrew6rant/ObfuscatedAccessibility/blob/28c3bcaf1a52c8dd5d2877923729c7a4ffb7db62/src/client/java/io/github/andrew6rant/obfuscatedaccessibility/mixin/client/FontStorageMixin.java#L27
+    @Inject(method = "getRandomGlyph", at = @At("HEAD"))
+    private void fontrast$changeObfuscationSpeed(RandomSource random, int width, CallbackInfoReturnable<BakedGlyph> cir) {
+        if (FontrastConfig.getInstance().enabled && FontrastConfig.getInstance().textStyleControl.customObfuscationSpeed) {
+            long factor = TargettedGlyphInfo.targettedGlyph.hashCode();
+            random.setSeed(System.currentTimeMillis() / FontrastConfig.getInstance().textStyleControl.obfuscationSpeed ^ factor);
+        }
     }
 
     @ModifyReceiver(method = "getRandomGlyph", at = @At(value = "INVOKE", target = "Lit/unimi/dsi/fastutil/ints/Int2ObjectMap;get(I)Ljava/lang/Object;"))
