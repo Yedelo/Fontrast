@@ -42,7 +42,7 @@ public class AdvancedControl {
                         () -> control.shadowOffsetMultiplier,
                         (shadowOffsetMultiplier) -> control.shadowOffsetMultiplier = shadowOffsetMultiplier
                     )
-                    .customController((option) -> new FloatSliderController(option, 0f, 2f, 0.01f))
+                    .customController((option) -> new FloatSliderController(option, -4f, 4f, 0.01f))
                     .build()
                 )
                 .option(Option.<Float>createBuilder()
@@ -53,7 +53,7 @@ public class AdvancedControl {
                         () -> control.boldOffsetMultiplier,
                         (boldOffsetMultiplier) -> control.boldOffsetMultiplier = boldOffsetMultiplier
                     )
-                    .customController((option) -> new FloatSliderController(option, 0f, 2f, 0.01f))
+                    .customController((option) -> new FloatSliderController(option, -4f, 4f, 0.01f))
                     .build()
                 )
                 .build()
