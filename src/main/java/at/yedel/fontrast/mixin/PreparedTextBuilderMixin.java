@@ -12,11 +12,13 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.ModifyArg;
+import org.spongepowered.asm.mixin.injection.ModifyArgs;
+import org.spongepowered.asm.mixin.injection.invoke.arg.Args;
 
 
 
 @Mixin(targets = "net.minecraft.client.gui.Font$PreparedTextBuilder")
-public abstract class PreparedTextBuilderMixin_Basic {
+public abstract class PreparedTextBuilderMixin {
     @Unique private int fontrast$textColor;
 
     @ModifyExpressionValue(method = "accept(ILnet/minecraft/network/chat/Style;Lnet/minecraft/client/gui/font/glyphs/BakedGlyph;)Z", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/Font$PreparedTextBuilder;getTextColor(Lnet/minecraft/network/chat/TextColor;)I"))
@@ -45,19 +47,11 @@ public abstract class PreparedTextBuilderMixin_Basic {
         return FontrastConfig.getInstance().getShadowScale(original);
     }
 
-    @ModifyArg(method = "accept(ILnet/minecraft/network/chat/Style;Lnet/minecraft/client/gui/font/glyphs/BakedGlyph;)Z", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/font/glyphs/EffectGlyph;createEffect(FFFFFIIF)Lnet/minecraft/client/gui/font/TextRenderable;", ordinal = 0), index = 5)
-    private int fontrast$customStrikethroughOpacity$text(int i) {
+    @ModifyArgs(method = "accept(ILnet/minecraft/network/chat/Style;Lnet/minecraft/client/gui/font/glyphs/BakedGlyph;)Z", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/font/glyphs/EffectGlyph;createEffect(FFFFFIIF)Lnet/minecraft/client/gui/font/TextRenderable;", ordinal = 0))
+    private void fontrast$customStrikethroughOpacity$text(Args args) {
         if (FontrastConfig.getInstance().enabled) {
-            return ARGB.multiplyAlpha(i, FontrastConfig.getInstance().textStyleControl.strikethroughOpacity);
+            args.set(5, ARGB.multiplyAlpha(args.get(5), FontrastConfig.getInstance().textStyleControl.strikethroughOpacity));
+            args.set(6, ARGB.multiplyAlpha(args.get(6), FontrastConfig.getInstance().textStyleControl.strikethroughOpacity));
         }
-        return i;
-    }
-
-    @ModifyArg(method = "accept(ILnet/minecraft/network/chat/Style;Lnet/minecraft/client/gui/font/glyphs/BakedGlyph;)Z", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/font/glyphs/EffectGlyph;createEffect(FFFFFIIF)Lnet/minecraft/client/gui/font/TextRenderable;", ordinal = 0), index = 6)
-    private int fontrast$customStrikethroughOpacity$shadow(int i) {
-        if (FontrastConfig.getInstance().enabled) {
-            return ARGB.multiplyAlpha(i, FontrastConfig.getInstance().textStyleControl.strikethroughOpacity);
-        }
-        return i;
     }
 }

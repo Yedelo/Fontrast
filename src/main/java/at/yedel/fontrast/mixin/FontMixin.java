@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 
 @Mixin(Font.class)
-public abstract class FontMixin_Basic {
+public abstract class FontMixin {
     @Inject(method = "getGlyph", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GlyphSource;getRandomGlyph(Lnet/minecraft/util/RandomSource;I)Lnet/minecraft/client/gui/font/glyphs/BakedGlyph;"))
     private void fontrast$storeTargettedGlyph(int codepoint, Style style, CallbackInfoReturnable<BakedGlyph> cir, @Local BakedGlyph glyph) {
         TargettedGlyphInfo.targettedGlyph = glyph;

@@ -3,11 +3,11 @@
   "package": "at.yedel.fontrast.mixin",
   "compatibilityLevel": "${mixinJava}",
   "client": [
-    "PreparedTextBuilderMixin_Basic",
-    "FontMixin_Basic",
-    "FontMixin_Advanced",
-    "PreparedTextBuilderMixin_Advanced",
-    "FontSetMixin"
+    "PreparedTextBuilderMixin",
+    "FontMixin",
+    "FontSetMixin",
+    "UnihexProviderGlyphInfoMixin",
+    "GlyphInfoMixin"
   ],
   "injectors": {
     "defaultRequire": 1
