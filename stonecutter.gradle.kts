@@ -1,3 +1,5 @@
+import com.github.javaparser.printer.concretesyntaxmodel.CsmElement.string
+import me.modmuss50.mpp.ReleaseType
 import kotlin.reflect.KProperty
 import kotlin.text.replace
 
@@ -7,6 +9,8 @@ plugins {
 }
 
 val modrinthLogoLink: String by project
+val versionType: String by project
+val githubBranch: String by project
 
 stonecutter active "26.1-fabric"
 
@@ -67,4 +71,14 @@ stonecutter parameters {
     )
 }
 
-// there is a lot of repetition for publishMods between the two buildscripts, but it's just not worth the effort of deduplicating
+publishMods {
+    github {
+        accessToken.set(providers.environmentVariable("GITHUB_TOKEN"))
+        repository.set("Yedelo/Fontrast")
+        commitish.set(githubBranch)
+        tagName.set(version)
+        allowEmptyFiles.set(true)
+        changelog.set(rootProject.file("CHANGELOG.md").readText())
+        type.set(ReleaseType.of(versionType))
+    }
+}
