@@ -12,7 +12,7 @@ versions.modMenu = "18.0.0"
 versions.yacl = "3.9.4"
 ["26.1-neoforge"]
 versioning = "range"
-mc.max = "26.4"
+mc.max = "26.4.1"
 versions.neoforge = "26.1.0.19-beta"
 versions.yacl = "3.9.4"
 
