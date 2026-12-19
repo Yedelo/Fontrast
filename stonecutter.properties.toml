@@ -6,7 +6,7 @@ versions.modToggles = "1.0.0"
 
 ["26.1-fabric"]
 versioning = "range"
-mc.max = "26.4"
+mc.max = "26.4.1"
 versions.fabricApi = "0.145.1+26.1"
 versions.modMenu = "18.0.0"
 versions.yacl = "3.9.4"
