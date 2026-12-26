@@ -12,6 +12,10 @@ Adds numerous ways to customize the look of text
 - [YetAnotherConfigLib (YACL)](https://modrinth.com/mod/yacl)
 - [Mod Menu](https://modrinth.com/mod/modmenu) to reach the config screen (please do it)
 
+## Alliances
+
+[Tekst](https://modrinth.com/mod/tekst/) 💝
+
 ## Features
 
 <details><summary>Text Style Control</summary>
