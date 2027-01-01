@@ -2,10 +2,8 @@ package at.yedel.fontrast.config;
 
 
 
-import dev.isxander.yacl3.api.ConfigCategory;
-import dev.isxander.yacl3.api.Option;
-import dev.isxander.yacl3.api.OptionDescription;
-import dev.isxander.yacl3.api.OptionGroup;
+import at.yedel.fontrast.mixin.MinecraftAccessor;
+import dev.isxander.yacl3.api.*;
 import dev.isxander.yacl3.api.controller.BooleanControllerBuilder;
 
 import dev.isxander.yacl3.api.controller.FloatFieldControllerBuilder;
@@ -19,6 +17,7 @@ import net.fabricmc.loader.api.FabricLoader;
 //import net.neoforged.fml.ModList;
 //?}
 import net.minecraft.ChatFormatting;
+import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 
@@ -191,6 +190,13 @@ public class TextStyleControl {
                         (customObfuscationCharacters) -> control.customObfuscationCharacters = customObfuscationCharacters
                     )
                     .controller(StringControllerBuilder::create)
+                    .build()
+                )
+                .option(ButtonOption.createBuilder()
+                    .name(Component.literal("Reload Fonts"))
+                    .description(OptionDescription.of(Component.literal("Reloads the font sets for obfuscation character set changes to take effect.")))
+                    .text(Component.literal("Reload"))
+                    .action((screen, option) -> ((MinecraftAccessor) Minecraft.getInstance()).fontrast$fontManager().updateOptions(Minecraft.getInstance().options))
                     .build()
                 )
                 .option(Option.<Boolean>createBuilder()

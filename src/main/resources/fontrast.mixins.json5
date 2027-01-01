@@ -13,7 +13,8 @@
     "defaultRequire": 1
   },
   "mixins": [
-    "StyleMixin"
+    "StyleMixin",
+    "MinecraftAccessor"
   ],
   "verbose": true,
   "mixinextras": {
