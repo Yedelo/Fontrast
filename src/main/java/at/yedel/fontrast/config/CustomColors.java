@@ -87,6 +87,7 @@ public class CustomColors {
                 })
                 .build()
             );
+        if (OptionRegistry.getOptions(colors) != null) OptionRegistry.getOptions(colors).clear();
         for (int i = 0; i < COLOR_DEFINITIONS.size(); i ++) {
             ColorDefinition colorDefinition = COLOR_DEFINITIONS.get(i);
             // thank you intellij
@@ -111,8 +112,6 @@ public class CustomColors {
         RAW_COLOR_DEFINITIONS.add(argb);
         COLOR_DEFINITIONS.add(new ColorDefinition(argb, name, code));
     }
-
-
 
     private record ColorDefinition(int argb, String name, String code) {
         Component description(boolean shadow) {

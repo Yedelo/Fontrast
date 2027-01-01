@@ -49,6 +49,7 @@ public abstract class FontSetMixin {
             FontrastConfig.getInstance().enabled && FontrastConfig.getInstance().textStyleControl.useCustomObfuscationCharacters ?
                 FontrastConfig.getInstance().textStyleControl.customObfuscationCharacters : fontrast$legacyGlyphCharacters;
         Set<Integer> codepoints = characterSet.codePoints().boxed().collect(Collectors.toSet());
+        fontrast$legacyGlyphsByWidth.clear();
         glyphsByWidth.forEach((width, glyphs) -> {
             glyphs.forEach((glyph) -> {
                 if (codepoints.contains(glyph)) fontrast$legacyGlyphsByWidth.computeIfAbsent(width, (w) -> new IntArrayList()).add(glyph);
