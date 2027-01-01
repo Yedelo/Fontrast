@@ -48,5 +48,6 @@ Adds numerous ways to customize the look of text
 
 - Shadow Offset Multiplier
 - Bold Offset Multiplier
+- Glyph Advance Multiplier
 
 </details>
