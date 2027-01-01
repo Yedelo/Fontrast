@@ -19,12 +19,12 @@ import org.spongepowered.asm.mixin.injection.invoke.arg.Args;
 
 @Mixin(targets = "net.minecraft.client.gui.Font$PreparedTextBuilder")
 public abstract class PreparedTextBuilderMixin {
-    @Unique private int fontrast$textColor;
+    @Unique private int fontrast$colorIdentifier;
 
     @ModifyExpressionValue(method = "accept(ILnet/minecraft/network/chat/Style;Lnet/minecraft/client/gui/font/glyphs/BakedGlyph;)Z", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/Font$PreparedTextBuilder;getTextColor(Lnet/minecraft/network/chat/TextColor;)I"))
     private int fontrast$getTextColor(int original) {
-        fontrast$textColor = original;
-        return FontrastConfig.getInstance().getTextColor(original);
+        fontrast$colorIdentifier = original & 0x00FFFFFF;
+        return FontrastConfig.getInstance().getTextColor(original, fontrast$colorIdentifier);
     }
 
     @Definition(id = "shadow", local = @Local(type = Integer.class))
@@ -39,7 +39,7 @@ public abstract class PreparedTextBuilderMixin {
 
     @ModifyExpressionValue(method = "accept(ILnet/minecraft/network/chat/Style;Lnet/minecraft/client/gui/font/glyphs/BakedGlyph;)Z", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/Font$PreparedTextBuilder;getShadowColor(Lnet/minecraft/network/chat/Style;I)I"))
     private int fontrast$getShadowColor(int original) {
-        return FontrastConfig.getInstance().getShadowColor(original, fontrast$textColor);
+        return FontrastConfig.getInstance().getShadowColor(original, fontrast$colorIdentifier);
     }
 
     @ModifyArg(method = "getShadowColor", at = @At(value = "INVOKE", target = "Lnet/minecraft/util/ARGB;scaleRGB(IF)I"), index = 1)

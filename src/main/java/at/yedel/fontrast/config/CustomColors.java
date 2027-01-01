@@ -53,9 +53,9 @@ public class CustomColors {
         }
     }
     
-    int getColor(int original, int textColor) {
-        if (RAW_COLOR_DEFINITIONS.contains(textColor)) {
-            return colorStore.get(RAW_COLOR_DEFINITIONS.indexOf(textColor));
+    int getColor(int original, int colorIdentifier) {
+        if (RAW_COLOR_DEFINITIONS.contains(colorIdentifier)) {
+            return colorStore.get(RAW_COLOR_DEFINITIONS.indexOf(colorIdentifier));
         }
         return original;
     }
@@ -109,7 +109,7 @@ public class CustomColors {
     }
 
     private static void register(int argb, String name, String code) {
-        RAW_COLOR_DEFINITIONS.add(argb);
+        RAW_COLOR_DEFINITIONS.add(argb & 0x00FFFFFF);
         COLOR_DEFINITIONS.add(new ColorDefinition(argb, name, code));
     }
 

@@ -157,11 +157,13 @@ public class FontrastConfig {
         return original;
     }
 
-    public int getTextColor(int original) {
+    public int getTextColor(int original, int colorIdentifier) {
         if (enabled) {
             int color = original;
             if (textColorControl.customTextColors.enabled) {
-                color = textColorControl.customTextColors.getColor(color, color);
+                int customColor = textColorControl.customTextColors.getColor(color, colorIdentifier);
+                int newAlpha = (ARGB.alpha(color) * ARGB.alpha(customColor)) / 255;
+                color = ARGB.color(newAlpha, customColor);
             }
             if (textColorControl.multiplyColors) {
                 color = ARGB.multiply(color, textColorControl.colorMultiplier);
@@ -171,10 +173,12 @@ public class FontrastConfig {
         return original;
     }
 
-    public int getShadowColor(int original, int textColor) {
+    public int getShadowColor(int original, int colorIdentifier) {
         if (enabled) {
             if (textColorControl.customShadowColors.enabled) {
-                return textColorControl.customShadowColors.getColor(original, textColor);
+                int customColor = textColorControl.customShadowColors.getColor(original, colorIdentifier);
+                int newAlpha = (ARGB.alpha(original) * ARGB.alpha(customColor)) / 255;
+                return ARGB.color(newAlpha, customColor);
             }
         }
         return original;
