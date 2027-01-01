@@ -21,4 +21,9 @@ public interface GlyphInfoMixin {
     private float fontrast$getBoldOffset(float original) {
         return FontrastConfig.getInstance().getBoldOffset(original);
     }
+
+    @ModifyReturnValue(method = "getAdvance(Z)F", at = @At("RETURN"))
+    private float fontrast$getAdvance(float original) {
+        return FontrastConfig.getInstance().getAdvance(original);
+    }
 }

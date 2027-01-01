@@ -17,6 +17,7 @@ public class AdvancedControl {
     @SerialEntry boolean enabled = false;
     @SerialEntry float shadowOffsetMultiplier = 1f;
     @SerialEntry float boldOffsetMultiplier = 1f;
+    @SerialEntry float glyphAdvanceMultiplier = 1f;
 
     public static ConfigCategory createCategory(AdvancedControl defaults, AdvancedControl control) {
         return ConfigCategory.createBuilder()
@@ -54,6 +55,17 @@ public class AdvancedControl {
                         (boldOffsetMultiplier) -> control.boldOffsetMultiplier = boldOffsetMultiplier
                     )
                     .customController((option) -> new FloatSliderController(option, -4f, 4f, 0.01f))
+                    .build()
+                )
+                .option(Option.<Float>createBuilder()
+                    .name(Component.literal("Glyph Advance Multiplier"))
+                    .description(OptionDescription.of(Component.literal("Multiplies the glyph advance by the given number.")))
+                    .binding(
+                        defaults.glyphAdvanceMultiplier,
+                        () -> control.glyphAdvanceMultiplier,
+                        (glyphAdvanceMultiplier) -> control.glyphAdvanceMultiplier = glyphAdvanceMultiplier
+                    )
+                    .customController((option) -> new FloatSliderController(option, 0f, 2f, 0.01f))
                     .build()
                 )
                 .build()

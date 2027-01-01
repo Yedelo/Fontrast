@@ -208,4 +208,13 @@ public class FontrastConfig {
         }
         return original;
     }
+
+    public float getAdvance(float original) {
+        if (enabled) {
+            if (advancedControl.enabled) {
+                return original * advancedControl.glyphAdvanceMultiplier;
+            }
+        }
+        return original;
+    }
 }
